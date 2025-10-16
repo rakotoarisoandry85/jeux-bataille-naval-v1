@@ -2,17 +2,15 @@ package graphiques;
 
 import classes.*;
 
-import java.awt.Dimension;
-import java.awt.Rectangle;
 import javax.swing.border.EtchedBorder;
 import java.awt.*;
 import javax.swing.*;
 import java.awt.event.*;
-import java.awt.Color;
 public class Grillefenetre extends JFrame {
     /**
      * Grille du jeu, contient le matleau de case.
      */
+    private static final int SIZE = 10; // grille 10x10
     private Grille g; // Grille
     private Joueur joueur1,joueur2;
     private Position posPa,posCr,posCt,posSm,posTp;
@@ -35,9 +33,7 @@ public class Grillefenetre extends JFrame {
     private JButton boutonRetour = new JButton();
     //private JButton ajoutManuel = new JButton();
     private JButton boutonCache = new JButton();
-    public JLabel getMat(int x,int y) {
-        return mat[x][y];
-    }
+
     public Position getPosPa() {
         return posPa;
     }
@@ -57,7 +53,7 @@ public class Grillefenetre extends JFrame {
         return joueur1;
     }
     /**
-     * Constructeur, appelle m�thode JBInit
+     * Constructeur, appelle méthode JBInit
      */
     public Grillefenetre()
     {
@@ -68,13 +64,13 @@ public class Grillefenetre extends JFrame {
         }
     }
     /**
-     * initialise la surface de jeu. Cr�� tous les �lements et initialise leur position.. etc
+     * initialise la surface de jeu. Créé tous les élements et initialise leur position.. etc
      */
     private void initFenetre() throws Exception {
-        mat = new JLabel[10][10]; // création du matirce leau de JLabel
-        entete  = new JLabel[10];
-        enteteVerti = new JLabel[10];
-        g = new Grille(); // cr�ation de la grille
+        mat = new JLabel[SIZE][SIZE]; // création du matirce leau de JLabel
+        entete  = new JLabel[SIZE];
+        enteteVerti = new JLabel[SIZE];
+        g = new Grille(); // création de la grille
         joueur1=new Joueur("JOUEUR1","debut");
         //initialisation
         g.initMat();
@@ -106,10 +102,10 @@ public class Grillefenetre extends JFrame {
         panelGrilleTabVerti.setLayout(gridLayoutenteteVerti);
 
         //entete tableau...
-        gridLayoutentete.setColumns(10);
-        gridLayoutenteteVerti.setRows(10);
-        gridLayout1.setColumns(10);
-        gridLayout1.setRows(10);
+        gridLayoutentete.setColumns(SIZE);
+        gridLayoutenteteVerti.setRows(SIZE);
+        gridLayout1.setColumns(SIZE);
+        gridLayout1.setRows(SIZE);
 
         this.getContentPane().add(panelGrille, null);
         this.getContentPane().add(panelGrilleTab,null);
@@ -128,7 +124,7 @@ public class Grillefenetre extends JFrame {
         boutonReset.setBounds(new Rectangle(440, 10, 100, 25));
         champTexte.setBounds(new Rectangle(230, 10, 100, 25));
 
-        // les �couteurs
+        // les écouteurs
         boutonRetour.setText("RETOUR");
         boutonValider.setText("VALIDER");
         boutonReset.setText("RESET");
@@ -147,12 +143,12 @@ public class Grillefenetre extends JFrame {
         boutonValider.addKeyListener(gestK);
 
 //------------------------------------------------------------------------------------------------------------------
-        // les �couteurs
+        // les écouteurs
         boutonCache.setText("AFFICHE");
         boutonCache.setBounds(new Rectangle(390, 10, 130, 25));
 //----------------------------------------------------------------------------------------------------------------
 
-        for (int colonne = 0; colonne < 10; colonne++) {
+        for (int colonne = 0; colonne < SIZE; colonne++) {
             entete[colonne]=new JLabel();
             panelGrilleTab.add(entete[colonne]);// ajouter au Panel
             entete[colonne].setOpaque(true);
@@ -164,7 +160,7 @@ public class Grillefenetre extends JFrame {
             entete[colonne].setIcon(new ImageIcon(this.getClass().getResource("/ressources/"+alphabet1+".gif") ) );
         }
 
-        for (int ligne = 0; ligne < 10; ligne++) {
+        for (int ligne = 0; ligne < SIZE; ligne++) {
             enteteVerti[ligne]=new JLabel();
             panelGrilleTabVerti.add(enteteVerti[ligne]);// ajouter au Panel
             enteteVerti[ligne].setOpaque(true);
@@ -174,14 +170,14 @@ public class Grillefenetre extends JFrame {
             enteteVerti[ligne].setBorder(BorderFactory.createLineBorder(new Color(0, 0, 0),3));
         }
         //Affiche les {1-10} verticales
-        for(int i=1;i<=10;i++) {
+        for(int i=1;i<=SIZE;i++) {
 				/*String dossierIcone = "Icon/";
 				enteteVerti[i-1].setIcon(new ImageIcon(dossierIcone +i+".gif"));*/
             enteteVerti[i-1].setIcon(new ImageIcon(this.getClass().getResource("/ressources/"+i+".gif") ) );
         }
         //J'attribue la couleur aux JLabels
-        for (int ligne = 0; ligne < 10; ligne++) {
-            for (int colonne = 0; colonne < 10; colonne++) {
+        for (int ligne = 0; ligne < SIZE; ligne++) {
+            for (int colonne = 0; colonne < SIZE; colonne++) {
                 mat[colonne][ligne] = new JLabel(); // cr�ation du JLabel
                 mat[colonne][ligne].setOpaque(true);
                 panelGrille.add(mat[colonne][ligne]); // ajouter au Panel
@@ -245,7 +241,7 @@ public class Grillefenetre extends JFrame {
                     sauveI=i+1;
                     sauveI++;
                 }
-                optionPane.showMessageDialog(null, "Valeur de i== "+sauveI);
+                JOptionPane.showMessageDialog(null, "Valeur de i== "+sauveI);
             }
             if( key==KeyEvent.VK_DOWN  )
             {
@@ -270,7 +266,7 @@ public class Grillefenetre extends JFrame {
                 }
                 sauveI=i;
                 sauveI--;
-                optionPane.showMessageDialog(null, "Valeur de i== "+i);
+                JOptionPane.showMessageDialog(null, "Valeur de i== "+i);
             }
             if (key==KeyEvent.VK_LEFT)
             {
@@ -322,7 +318,7 @@ public class Grillefenetre extends JFrame {
                 }
                 else
                 {
-                    j=j-10; //j=0
+                    j=j-SIZE; //j=0
                     //if(mat[j][9].getIcon()!=null)
                     mat[9][j].setIcon(null);
                     mat[9][j].setBorder(BorderFactory.createLoweredSoftBevelBorder());
@@ -347,9 +343,9 @@ public class Grillefenetre extends JFrame {
          *
          */
         public void mouseClicked(MouseEvent eve) {
-            // si on clique sur le bouton Al�atoire
+            // si on clique sur le bouton Aléatoire
             if( (eve.getSource() == boutonAleatoire) && (boutonAleatoire.isEnabled()==true) ) {
-                //initialise le champ texte, apelle la m�thode d�buter, et initialise toutes les variables
+                //initialise le champ texte, apelle la méthode débuter, et initialise toutes les variables
 
                 champTexte.setText(""+joueur1.getNom()+"placer votre bateau");
                 //boutonAleatoire.setEnabled(false);
@@ -388,7 +384,7 @@ public class Grillefenetre extends JFrame {
                     posTp.setColonne(getPosTp().getColonne());
                     posTp.setLigne(getPosTp().getLigne());
 
-                    optionPane.showMessageDialog(null,"Mandalo ato...");
+                    JOptionPane.showMessageDialog(null,"Mandalo ato...");
 
                     joueur2.creerPartie(g,posPa,posCr,posCt,posSm,posTp);
                     //joueur2.creer(g);
@@ -400,28 +396,28 @@ public class Grillefenetre extends JFrame {
             else if(eve.getSource()==boutonValider) {
                 //je sauve sur la grille1 et je RAZ la grille de la classe GrilleFenetre
                 joueur1.setEtat("fini");
-                optionPane.showMessageDialog(null, "Au tour du joueur2 de placer ses bateaux...");
+                JOptionPane.showMessageDialog(null, "Au tour du joueur2 de placer ses bateaux...");
                 setVisible(false);
             }
             // si on clique sur le bouton reset
             else if (eve.getSource() == boutonRetour) {
-                //j'appelle la M�thode RAZ
+                //j'appelle la Méthode RAZ
                 RAZ();
                 //desactiveGrille(g);
                 setVisible(false);
             }
             else if(eve.getSource()==boutonReset) {
-                optionPane.showMessageDialog(null,"Ajouter votre bateau sur la case ou appuyez sur le bouton ALEATOIRE...");
+                JOptionPane.showMessageDialog(null,"Ajouter votre bateau sur la case ou appuyez sur le bouton ALEATOIRE...");
                 RAZ();
                 removePosition();
                 joueur1.setEtat("debut");
                 //joueur2.setEtat("debut");
             }
-            else if (eve.getSource() instanceof JLabel) // donc on a cliqu� sur un Label
+            else if (eve.getSource() instanceof JLabel) // donc on a cliqué sur un Label
             {
-                for (int i = 0; i < 10; i++)
-                    //je d�termine sur quelle Jlabel on a cliqu�
-                    for (int j = 0; j < 10; j++)
+                for (int i = 0; i < SIZE; i++)
+                    //je détermine sur quelle Jlabel on a cliqué
+                    for (int j = 0; j < SIZE; j++)
                         if ( (eve.getSource() == mat[j][i]) && (g.getCase(j,i).getEtatCase()=="non_prise")  ) {
                             ligneClic = i+1;
                             colonneClic = j;
@@ -429,7 +425,6 @@ public class Grillefenetre extends JFrame {
                                 char colChar=joueur1.intToChar(colonneClic);
                                 champTexte.setText(joueur1.getNom()+" joue "+colChar+" "+ligneClic);
                                 //champTexte.setText("Etat=="+g.getCase(j,i).getEtat()+",EtatCase== "+g.getCase(j,i).getEtatCase()+"EtatCache=="+g.getCase(j,i).getEtatCache());
-                                //eto lay ovaina...
                                 placement(joueur1,j,i);
                             }
                             else
@@ -446,7 +441,7 @@ public class Grillefenetre extends JFrame {
             int repere=1;
             int joueur=1;
             if(joueur==1 || joueur==2) {
-                int reponse=optionPane.showConfirmDialog( null,
+                int reponse = JOptionPane.showConfirmDialog( null,
                         "Veuillez choisir l'emplacement du bateau OK pour HORIZONTALE et ANNULER pour VERTICALE:",
                         "Question?",
                         JOptionPane.OK_CANCEL_OPTION);
@@ -544,7 +539,7 @@ public class Grillefenetre extends JFrame {
                 }
                 else
                 {
-                    optionPane.showMessageDialog(null, "Tous les Bateaux sont placés...");
+                    JOptionPane.showMessageDialog(null, "Tous les Bateaux sont placés...");
                     joueur++;
                     //placement(jo,j,i);
                 }
@@ -552,15 +547,16 @@ public class Grillefenetre extends JFrame {
             //joueur 1 a termin� son placement
             else {
                 if(joueur>2)
-                    optionPane.showMessageDialog(null, "Tous les Bateaux sont placés...Vous pouvez jouer...(--)");
+                    JOptionPane.showMessageDialog(null, "Tous les Bateaux sont placés...Vous pouvez jouer...(--)");
+                    //boutonDebuter.setEnabled(true);
             }
         }
         //--------------------------------------------------------------------------------------------------------------------------
         //Je remet tous les attributs de la classe a 0
         public void RAZ()
         {
-            for (int ligne = 0; ligne < 10; ligne++)
-                for (int colonne = 0; colonne < 10; colonne++) {
+            for (int ligne = 0; ligne < SIZE; ligne++)
+                for (int colonne = 0; colonne < SIZE; colonne++) {
                     mat[colonne][ligne].setIcon(null);
                     g.getCase(colonne, ligne).setBateau(null);
                 }
@@ -568,8 +564,8 @@ public class Grillefenetre extends JFrame {
         //Je remet tout les attributs de la classe a 0
         public void afficheBateauCache()
         {
-            for (int ligne = 0; ligne < 10; ligne++)
-                for (int colonne = 0; colonne < 10; colonne++) {
+            for (int ligne = 0; ligne < SIZE; ligne++)
+                for (int colonne = 0; colonne < SIZE; colonne++) {
                     //String dossierIcone = "Icon/";
                     if(g.getCase(ligne,colonne).estOccupe()){
                         //mat[ligne][colonne].setIcon(new ImageIcon(dossierIcone +"SonicDG.gif"));

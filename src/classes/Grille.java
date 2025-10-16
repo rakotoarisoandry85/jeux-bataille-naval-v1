@@ -1,5 +1,7 @@
 package classes;
 
+import javax.swing.JOptionPane;
+
 import graphiques.Plateau;
 
 public class Grille {
@@ -9,7 +11,7 @@ public class Grille {
     private Case [][]mat;
     private int Xpa,Ypa,Xcr,Ycr,Xct,Yct,Xsm,Ysm,Xtp,Ytp,reperePa,repereCr,repereCt,repereSm,repereTp;
     private String []enteteHorizontale ={"A","B","C","D","E","F","G","H","I","J"};
-    private String []enteteVerticale={" 1"," 2"," 3"," 4"," 5"," 6"," 7"," 8"," 9","10"};
+    //private String []enteteVerticale={" 1"," 2"," 3"," 4"," 5"," 6"," 7"," 8"," 9","10"};
     private  int compteur;//compteur de tous les bateaux
     private  int cptPa; //cptPa:compteur de la longueur du Porte avions
     private  int cptCr;  //cptPa:compteur de la longueur du Croiseur
@@ -26,7 +28,7 @@ public class Grille {
             for(int j=0;j<mat.length;j++)
                 mat[i][j]=new Case();
     }
-    // M�thodes set
+    // Méthodes set
     public int setXpa(int x) {
         Xpa=x;
         return Xpa;
@@ -88,7 +90,7 @@ public class Grille {
         return repereTp;
     }
     /*
-     * 			M�thodes get
+     * 			Méthodes get
      */
     public int getXpa() {
         return Xpa;
@@ -149,7 +151,7 @@ public class Grille {
     public Case getCase(int x,int y) {
         return mat[x][y];
     }
-    //Met au hasard les coordon�es des bateaux (x,y)
+    //Met au hasard les coordonées des bateaux (x,y)
     public void hasardPa() {
         setReperePa((int)(Math.random() * (2) + 1));
         /*pour horizontale pas plus de 9 la valeur de X pour le Porte_avions
@@ -223,7 +225,7 @@ public class Grille {
         hasardSm();
         hasardTp();
     }
-    //Ajout des bateaux sur la grille dont les coordonn�es donn�es
+    //Ajout des bateaux sur la grille dont les coordonnées données
     public void addPorteAvions(int x,int y) {
         getCase(x,y).setBateau(new PorteAvions(5));
     }
@@ -380,7 +382,6 @@ public class Grille {
                 if(getCase(x,y).getBateau()==null)
                     for(int i=y;i<(y+4);i++) {
                         addCroiseur(x,i);
-
                     }
             }
             //verticale
@@ -447,7 +448,6 @@ public class Grille {
     }
     public void tire(int x,int y) {
         if( (getCase(x,y).getBateau() instanceof PorteAvions ) | (getCase(x,y).getBateau() instanceof Croiseur ) | (getCase(x,y).getBateau() instanceof SousMarin ) |(getCase(x,y).getBateau() instanceof ContreTorpilleur ) | (getCase(x,y).getBateau() instanceof Torpilleur ) && (getCase(x, y).getEtat()=="non_touche")  ){
-
             //Navale.champTexte.setText("Un bateau touch�");
             //Navale.optionPane.showMessageDialog(null, "Un Bateau touch�... "," ",Navale.optionPane.INFORMATION_MESSAGE);
             compteur++;
@@ -458,7 +458,7 @@ public class Grille {
                 String nom=getCase(x,y).getBateau().getNom();
                 cptPa++;
                 if(cptPa==taille) {
-                    Plateau.optionPane.showMessageDialog(null," "+nom+" touché coulé"  ,"Information Bateau!!! ",Plateau.optionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(null," "+nom+" touché coulé"  ,"Information Bateau!!! ",JOptionPane.INFORMATION_MESSAGE);
                 }
             }
             //---------------------------------------------------------------
@@ -467,7 +467,7 @@ public class Grille {
                 String nom=getCase(x,y).getBateau().getNom();
                 cptCr++;
                 if(cptCr==taille) {
-                    Plateau.optionPane.showMessageDialog(null," "+nom+" touch� coul�"  ,"Information Bateau!!! ",Plateau.optionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(null," "+nom+" touché coulé"  ,"Information Bateau!!! ",JOptionPane.INFORMATION_MESSAGE);
                 }
             }
             //---------------------------------------------------------------
@@ -476,7 +476,7 @@ public class Grille {
                 String nom=getCase(x,y).getBateau().getNom();
                 cptCt++;
                 if(cptCt==taille) {
-                    Plateau.optionPane.showMessageDialog(null," "+nom+" touch� coul�"  ,"Information Bateau!!! ",Plateau.optionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(null," "+nom+" touché coulé"  ,"Information Bateau!!! ",JOptionPane.INFORMATION_MESSAGE);
                 }
             }
             //---------------------------------------------------------------
@@ -485,7 +485,7 @@ public class Grille {
                 String nom=getCase(x,y).getBateau().getNom();
                 cptSm++;
                 if(cptSm==taille) {
-                    Plateau.optionPane.showMessageDialog(null," "+nom+" touch� coul�"  ,"Information Bateau!!! ",Plateau.optionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(null," "+nom+" touché coulé"  ,"Information Bateau!!! ",JOptionPane.INFORMATION_MESSAGE);
                 }
             }
             //---------------------------------------------------------------
@@ -494,7 +494,7 @@ public class Grille {
                 String nom=getCase(x,y).getBateau().getNom();
                 cptTo++;
                 if(cptTo==taille) {
-                    Plateau.optionPane.showMessageDialog(null," "+nom+" touch� coul�"  ,"Information Bateau!!! ",Plateau.optionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(null," "+nom+" touché coulé"  ,"Information Bateau!!! ",JOptionPane.INFORMATION_MESSAGE);
                 }
             }
         }
@@ -509,7 +509,7 @@ public class Grille {
         }
     }
     public String getEnteteHorizontale(int x) {
-        String []tab ={"   A","B","C","D","E","F","G","H","I","J"};
+        String []tab ={"A","B","C","D","E","F","G","H","I","J"};
         for(int i=0;i<tab.length;i++)
         {
             enteteHorizontale[i]=tab[i];
